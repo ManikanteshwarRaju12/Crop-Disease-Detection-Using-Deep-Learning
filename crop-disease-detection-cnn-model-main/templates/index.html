@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Crop Disease Detection</title>
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/leaf_favicon.png') }}"
+    />
+
+    <!-- Load CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <!-- Load Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-leaf"></i>
+                <span>Smart Crop Disease Detection</span>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text">AI-Powered Smart</span><br>
+                    Crop Disease Detection
+                </h1>
+                <p class="hero-subtitle">
+                    Upload images of your crops and get instant, accurate disease diagnosis using our advanced deep learning model.
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">38</div>
+                        <div class="stat-label">Disease Types</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">99.82%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">87K+</div>
+                        <div class="stat-label">Training Images</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upload Section -->
+    <section class="upload-section">
+        <div class="container">
+            <div class="upload-card">
+                <div class="upload-note">
+                    <i class="fas fa-info-circle"></i>
+                        <strong>Only crop leaf images are supported!</strong><br>
+                        For best results, upload a clear photo of a single crop leaf, 
+                        images of vehicles, people, objects, scenery, etc. cannot be analyzed 
+                        and may produce incorrect predictions.</div>
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <div class="upload-content" id="uploadContent">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h3>Drag & Drop your crop image here</h3>
+                            <p>or click to browse</p>
+                            <button class="btn-primary" id="browseBtn">
+                                <i class="fas fa-folder-open"></i> Browse Files
+                            </button>
+                            <p class="upload-hint">Supports: JPG, PNG, JPEG (Max 16MB)</p>
+                        </div>
+                        <div class="image-preview" id="imagePreview" style="display: none;">
+                            <img id="previewImg" src="" alt="Preview">
+                            <button class="btn-remove" id="removeBtn">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                
+                <!-- Analyze Button -->
+                <button class="btn-analyze" id="analyzeBtn" style="display: none;">
+                    <i class="fas fa-microscope"></i>Analyze Crop Disease
+                </button>
+
+                <!-- Loading State -->
+                <div class="loading" id="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing crop disease...</p>
+                </div>
+
+                <!-- Results -->
+                <div class="results" id="results" style="display: none;">
+                    <div class="result-header">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Analysis Complete</h3>
+                    </div>
+
+                    <!-- Main Result -->
+                    <div class="main-result">
+                        <div class="result-label">Detected Disease:</div>
+                        <div class="result-disease" id="mainDisease"></div>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                        <div class="confidence-text" id="confidenceText"></div>
+                    </div>
+
+                    <!-- Top Predictions -->
+                    <div class="top-predictions">
+                        <h4>Top 5 Predictions:</h4>
+                        <div class="predictions-list" id="predictionsList"></div>
+                    </div>
+
+                    <!-- Analyze Another Button -->
+                    <button class="btn-secondary" id="analyzeAnother">
+                        <i class="fas fa-redo"></i> Analyze Another Image
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Our Platform?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Lightning Fast</h3>
+                    <p>Get results in seconds with our optimized deep learning model</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Highly Accurate</h3>
+                    <p>Trained on 87,000+ crop images with 99.82% accuracy and 99.45% validation accuracy</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Mobile Friendly</h3>
+                    <p>Responsive design works seamlessly on any device, anywhere</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>38 Disease Types</h3>
+                    <p>Covers major crops: corn, tomato, potato, apple, grape, and more</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Smart Crop Disease Detection | Developed by <a href="https://github.com/PAIshanMadusha" target="_blank">
+            PAIshanMadusha
+          </a></p>
+            <p>Powered by TensorFlow & Deep Learning</p>
+        </div>
+    </footer>
+
+    <!-- Load JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
